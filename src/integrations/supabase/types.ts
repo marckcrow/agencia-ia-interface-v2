@@ -7,23 +7,143 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.18"
-  }
   public: {
     Tables: {
-      [_ in never]: never
+      conteudos: {
+        Row: {
+          agente: string | null
+          atualizado_em: string
+          criado_em: string
+          criado_por: string | null
+          id: string
+          origem: string
+          produto_id: string
+          resumo: string | null
+          status: Database["public"]["Enums"]["status_conteudo"]
+          tipo: string
+          titulo: string
+        }
+        Insert: {
+          agente?: string | null
+          atualizado_em?: string
+          criado_em?: string
+          criado_por?: string | null
+          id?: string
+          origem?: string
+          produto_id: string
+          resumo?: string | null
+          status?: Database["public"]["Enums"]["status_conteudo"]
+          tipo: string
+          titulo: string
+        }
+        Update: {
+          agente?: string | null
+          atualizado_em?: string
+          criado_em?: string
+          criado_por?: string | null
+          id?: string
+          origem?: string
+          produto_id?: string
+          resumo?: string | null
+          status?: Database["public"]["Enums"]["status_conteudo"]
+          tipo?: string
+          titulo?: string
+        }
+        Relationships: []
+      }
+      decisoes: {
+        Row: {
+          conteudo_id: string
+          criado_em: string
+          decidido_por: string | null
+          decidido_por_email: string | null
+          decisao: string
+          id: string
+          orientacoes: string | null
+          status_anterior: Database["public"]["Enums"]["status_conteudo"]
+          status_novo: Database["public"]["Enums"]["status_conteudo"]
+        }
+        Insert: {
+          conteudo_id: string
+          criado_em?: string
+          decidido_por?: string | null
+          decidido_por_email?: string | null
+          decisao: string
+          id?: string
+          orientacoes?: string | null
+          status_anterior: Database["public"]["Enums"]["status_conteudo"]
+          status_novo: Database["public"]["Enums"]["status_conteudo"]
+        }
+        Update: {
+          conteudo_id?: string
+          criado_em?: string
+          decidido_por?: string | null
+          decidido_por_email?: string | null
+          decisao?: string
+          id?: string
+          orientacoes?: string | null
+          status_anterior?: Database["public"]["Enums"]["status_conteudo"]
+          status_novo?: Database["public"]["Enums"]["status_conteudo"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "decisoes_conteudo_id_fkey"
+            columns: ["conteudo_id"]
+            isOneToOne: false
+            referencedRelation: "conteudos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["papel_app"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["papel_app"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["papel_app"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["papel_app"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      reenviar_para_revisao: {
+        Args: { _conteudo_id: string }
+        Returns: undefined
+      }
+      registrar_decisao: {
+        Args: { _conteudo_id: string; _decisao: string; _orientacoes: string }
+        Returns: Database["public"]["Enums"]["status_conteudo"]
+      }
     }
     Enums: {
-      [_ in never]: never
+      papel_app: "diretor"
+      status_conteudo:
+        | "rascunho"
+        | "em_revisao"
+        | "aprovado"
+        | "agendado"
+        | "publicado"
+        | "falhou"
+        | "cancelado"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +270,18 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      papel_app: ["diretor"],
+      status_conteudo: [
+        "rascunho",
+        "em_revisao",
+        "aprovado",
+        "agendado",
+        "publicado",
+        "falhou",
+        "cancelado",
+      ],
+    },
   },
 } as const
+
