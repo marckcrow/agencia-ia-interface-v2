@@ -15,6 +15,7 @@ import { Route as BibliotecaRouteImport } from './routes/biblioteca'
 import { Route as CalendarioRouteImport } from './routes/calendario'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as DirecaoRouteImport } from './routes/direcao'
+import { Route as EscritorioRouteImport } from './routes/escritorio'
 import { Route as EstudioRouteImport } from './routes/estudio'
 import { Route as ExecucaoRouteImport } from './routes/execucao'
 import { Route as IntegracoesRouteImport } from './routes/integracoes'
@@ -50,6 +51,11 @@ const DirecaoRoute = DirecaoRouteImport.update({
   path: '/direcao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EscritorioRoute = EscritorioRouteImport.update({
+  id: '/escritorio',
+  path: '/escritorio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EstudioRoute = EstudioRouteImport.update({
   id: '/estudio',
   path: '/estudio',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/calendario': typeof CalendarioRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/direcao': typeof DirecaoRoute
+  '/escritorio': typeof EscritorioRoute
   '/estudio': typeof EstudioRoute
   '/execucao': typeof ExecucaoRoute
   '/integracoes': typeof IntegracoesRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/calendario': typeof CalendarioRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/direcao': typeof DirecaoRoute
+  '/escritorio': typeof EscritorioRoute
   '/estudio': typeof EstudioRoute
   '/execucao': typeof ExecucaoRoute
   '/integracoes': typeof IntegracoesRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/calendario': typeof CalendarioRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/direcao': typeof DirecaoRoute
+  '/escritorio': typeof EscritorioRoute
   '/estudio': typeof EstudioRoute
   '/execucao': typeof ExecucaoRoute
   '/integracoes': typeof IntegracoesRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/configuracoes'
     | '/direcao'
+    | '/escritorio'
     | '/estudio'
     | '/execucao'
     | '/integracoes'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/configuracoes'
     | '/direcao'
+    | '/escritorio'
     | '/estudio'
     | '/execucao'
     | '/integracoes'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/configuracoes'
     | '/direcao'
+    | '/escritorio'
     | '/estudio'
     | '/execucao'
     | '/integracoes'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   CalendarioRoute: typeof CalendarioRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
   DirecaoRoute: typeof DirecaoRoute
+  EscritorioRoute: typeof EscritorioRoute
   EstudioRoute: typeof EstudioRoute
   ExecucaoRoute: typeof ExecucaoRoute
   IntegracoesRoute: typeof IntegracoesRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DirecaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/escritorio': {
+      id: '/escritorio'
+      path: '/escritorio'
+      fullPath: '/escritorio'
+      preLoaderRoute: typeof EscritorioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/estudio': {
       id: '/estudio'
       path: '/estudio'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarioRoute: CalendarioRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
   DirecaoRoute: DirecaoRoute,
+  EscritorioRoute: EscritorioRoute,
   EstudioRoute: EstudioRoute,
   ExecucaoRoute: ExecucaoRoute,
   IntegracoesRoute: IntegracoesRoute,

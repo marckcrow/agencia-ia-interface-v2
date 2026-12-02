@@ -1,0 +1,198 @@
+/* Escritório virtual: planta e avatares. As medidas usam --u (1 unidade da planta). */
+.esc-scroll {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+}
+.esc-map-wrap {
+  container-type: inline-size;
+  min-width: 640px;
+}
+.esc-map {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+.esc-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.esc-room-label {
+  font: 600 10px var(--font-sans, sans-serif);
+  fill: #fff;
+}
+.esc-count {
+  font: 600 9px var(--font-sans, sans-serif);
+  fill: #1d2033;
+}
+.esc-screen-on {
+  animation: esc-glow 1.2s ease-in-out infinite alternate;
+}
+@keyframes esc-glow {
+  to {
+    fill: #b6ffe0;
+  }
+}
+
+.esc-agent {
+  position: absolute;
+  width: calc(var(--u) * 34);
+  transform: translate(-50%, -88%);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+.esc-agent:focus-visible {
+  outline: 2px solid #ffcd4d;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.esc-agent[data-dim] {
+  opacity: 0.25;
+}
+.esc-agent[data-sel] .esc-avatar-svg {
+  filter: drop-shadow(0 0 3px #ffcd4d) drop-shadow(0 0 1px #ffcd4d);
+}
+.esc-agent[data-walking] {
+  z-index: 3;
+}
+.esc-avatar-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.esc-agent[data-face="left"] .esc-avatar-svg {
+  transform: scaleX(-1);
+}
+.esc-doc {
+  display: none;
+}
+.esc-agent[data-carry] .esc-doc {
+  display: inline;
+}
+.esc-agent[data-walking] .esc-leg-l {
+  animation: esc-step 0.32s steps(2) infinite;
+}
+.esc-agent[data-walking] .esc-leg-r {
+  animation: esc-step 0.32s steps(2) infinite reverse;
+}
+@keyframes esc-step {
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+.esc-agent[data-working] .esc-avatar-svg {
+  animation: esc-type 0.5s ease-in-out infinite alternate;
+}
+@keyframes esc-type {
+  to {
+    transform: translateY(0.6px);
+  }
+}
+.esc-name {
+  margin-top: 1px;
+  font: 600 max(9px, calc(var(--u) * 9.5)) / 1.1 var(--font-sans, sans-serif);
+  color: #fff;
+  background: #1d2033d9;
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  max-width: calc(var(--u) * 76);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.esc-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 4px;
+  width: max-content;
+  max-width: calc(var(--u) * 170);
+  background: #fff;
+  color: #1d2033;
+  border: 1px solid #c9ced6;
+  border-radius: 8px;
+  padding: 3px 7px;
+  font: 600 max(10px, calc(var(--u) * 10.5)) / 1.25 var(--font-sans, sans-serif);
+  box-shadow: 0 2px 6px #0003;
+  animation: esc-pop 0.18s ease-out;
+  pointer-events: none;
+}
+.esc-agent[data-edge="r"] .esc-bubble {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.esc-agent[data-edge="l"] .esc-bubble {
+  left: 0;
+  transform: none;
+}
+.esc-agent[data-edge="r"] .esc-bubble::after {
+  left: auto;
+  right: 10px;
+}
+.esc-agent[data-edge="l"] .esc-bubble::after {
+  left: 14px;
+}
+.esc-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #fff;
+}
+.esc-bubble[data-kind="alerta"] {
+  background: #fff1e6;
+  border-color: #e6a743;
+}
+.esc-bubble[data-kind="alerta"]::after {
+  border-top-color: #fff1e6;
+}
+@keyframes esc-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+}
+.esc-flag {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: #d2453a;
+  color: #fff;
+  font: 700 11px/16px var(--font-sans, sans-serif);
+  text-align: center;
+  padding: 0 3px;
+  animation: esc-pulse 1s ease-in-out infinite alternate;
+}
+.esc-flag-warn {
+  background: #e6a743;
+}
+@keyframes esc-pulse {
+  to {
+    transform: scale(1.15);
+  }
+}
+.esc-reduzir .esc-agent *,
+.esc-reduzir .esc-screen-on {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .esc-agent *,
+  .esc-screen-on {
+    animation: none !important;
+  }
+}
