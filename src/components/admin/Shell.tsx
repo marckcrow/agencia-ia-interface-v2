@@ -11,6 +11,7 @@ import {
   Activity,
   Plug,
   Settings,
+  Building2,
   Menu,
   X,
 } from "lucide-react";
@@ -20,6 +21,7 @@ const nav = [
   { to: "/", label: "Painel central", icon: LayoutDashboard },
   { to: "/produtos", label: "Produtos", icon: Package },
   { to: "/agentes", label: "Agentes A1–A6", icon: Bot },
+  { to: "/escritorio", label: "Escritório virtual", icon: Building2 },
   { to: "/direcao", label: "Sala de Direção", icon: ShieldCheck },
   { to: "/calendario", label: "Calendário editorial", icon: CalendarDays },
   { to: "/biblioteca", label: "Biblioteca", icon: Library },
