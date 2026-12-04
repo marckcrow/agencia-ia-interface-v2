@@ -6,6 +6,7 @@ import { useSession } from "@/hooks/use-session";
 import { PageHeader, Card, Button } from "@/components/admin/ui";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { mensagemErroAcesso } from "@/lib/entrar";
 
 export const Route = createFileRoute("/entrar")({
   head: () => ({
@@ -49,7 +50,7 @@ function Page() {
         } else toast.success("Conta criada. Confirme pelo link enviado ao seu e-mail.");
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível concluir");
+      toast.error(mensagemErroAcesso(err));
     } finally {
       setEnviando(false);
     }
