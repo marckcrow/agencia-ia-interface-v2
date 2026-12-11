@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, Card, Badge, Stat, SimNotice } from "@/components/admin/ui";
 import { execucoes } from "@/data/mock";
-export const Route = createFileRoute("/execucao")({
+export const Route = createFileRoute("/_authenticated/execucao")({
   head: () => ({
     meta: [
       { title: "Execução e monitoramento — Agência de IA V2" },

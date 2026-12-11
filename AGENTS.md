@@ -31,3 +31,4 @@ use the editor.
 
 - Keep weekly-summary input and validation in a pure module and Gateway inference inside a POST server function; this isolates demo data from real systems and keeps credentials server-only.
 - Generate summaries only on explicit request and retain them in the session Query cache; this prevents billable calls on navigation or reload without adding persistence.
+- Keep every admin screen under the integration-managed `_authenticated` layout, with `/auth` as the public access page and `/entrar` retained only as a compatibility redirect; this keeps account checks in one place instead of duplicating guards across screens.

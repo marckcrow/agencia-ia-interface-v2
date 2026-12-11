@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -23,7 +23,7 @@ import {
   statusTons,
 } from "@/lib/direcao";
 
-export const Route = createFileRoute("/direcao")({
+export const Route = createFileRoute("/_authenticated/direcao")({
   head: () => ({
     meta: [
       { title: "Sala de Direção — Agência de IA V2" },
@@ -54,38 +54,11 @@ function Page() {
     },
   });
 
-  async function sair() {
-    await supabase.auth.signOut();
-  }
-
   return (
     <>
-      <PageHeader
-        title="Sala de Direção"
-        subtitle="Nenhum conteúdo avança sem aprovação humana"
-        actions={
-          session ? (
-            <div className="flex items-center gap-3 text-sm">
-              <span className="text-muted-foreground">{session.user.email}</span>
-              <Button variant="outline" onClick={sair}>
-                Sair
-              </Button>
-            </div>
-          ) : undefined
-        }
-      />
-      {loading || (uid && papel.isLoading) ? (
+      <PageHeader title="Sala de Direção" subtitle="Nenhum conteúdo avança sem aprovação humana" />
+      {loading || !session || papel.isLoading ? (
         <p className="text-sm text-muted-foreground">Carregando…</p>
-      ) : !session ? (
-        <Card>
-          <p className="text-sm">Entre com sua conta para acessar a Sala de Direção.</p>
-          <Link
-            to="/entrar"
-            className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline"
-          >
-            Ir para Entrar
-          </Link>
-        </Card>
       ) : papel.isError ? (
         <Card>
           <p className="text-sm text-destructive">Não foi possível verificar suas permissões.</p>

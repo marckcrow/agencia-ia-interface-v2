@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Film, Mic, Image } from "lucide-react";
 import { PageHeader, Card, Button, SimNotice } from "@/components/admin/ui";
-export const Route = createFileRoute("/estudio")({
+export const Route = createFileRoute("/_authenticated/estudio")({
   head: () => ({
     meta: [
       { title: "Estúdio audiovisual — Agência de IA V2" },

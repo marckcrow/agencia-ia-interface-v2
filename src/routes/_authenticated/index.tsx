@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader, Stat, Card, Badge, SimNotice } from "@/components/admin/ui";
 import { produtos, agentes, aprovacoes, execucoes } from "@/data/mock";
 import { WeeklySummaries } from "@/components/admin/WeeklySummaries";
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
       { title: "Painel central — Agência de IA V2" },

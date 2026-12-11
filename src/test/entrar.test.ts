@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mensagemErroAcesso } from "@/lib/entrar";
+import { destinoAposEntrar, mensagemErroAcesso } from "@/lib/entrar";
 
 describe("mensagens de acesso", () => {
   it("substitui o erro técnico de uma resposta que não é JSON", () => {
@@ -14,5 +14,23 @@ describe("mensagens de acesso", () => {
     expect(mensagemErroAcesso({ status: 401, message: "Unauthorized" })).toBe(
       "A prévia bloqueou o acesso ao serviço de contas. Abra a prévia pelo editor e tente novamente.",
     );
+  });
+
+  it("explica credenciais inválidas sem confundir com bloqueio da prévia", () => {
+    expect(mensagemErroAcesso({ status: 400, message: "Invalid login credentials" })).toBe(
+      "E-mail ou senha incorretos. Confira os dados e tente novamente.",
+    );
+  });
+});
+
+describe("destino após o acesso", () => {
+  it("mantém um caminho interno solicitado", () => {
+    expect(destinoAposEntrar("/direcao?status=em_revisao")).toBe("/direcao?status=em_revisao");
+  });
+
+  it("bloqueia destinos externos ou para a própria tela de acesso", () => {
+    expect(destinoAposEntrar("https://example.com")).toBe("/");
+    expect(destinoAposEntrar("//example.com")).toBe("/");
+    expect(destinoAposEntrar("/auth")).toBe("/");
   });
 });

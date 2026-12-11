@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHeader, Card, Badge, SimNotice } from "@/components/admin/ui";
 import { biblioteca } from "@/data/mock";
-export const Route = createFileRoute("/biblioteca")({
+export const Route = createFileRoute("/_authenticated/biblioteca")({
   head: () => ({
     meta: [
       { title: "Biblioteca de conteúdos — Agência de IA V2" },

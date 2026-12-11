@@ -13,5 +13,15 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/");
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(matches.at(-1)?.routeId).toBe("/_authenticated/");
+  });
+
+  it("keeps /auth outside the protected admin layout", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/auth");
+
+    expect(matches.at(-1)?.routeId).toBe("/auth");
+    expect(matches.some((match) => match.routeId === "/_authenticated")).toBe(false);
   });
 });
