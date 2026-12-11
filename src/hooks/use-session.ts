@@ -1,20 +1,20 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
+export const SESSION_QUERY_KEY = ["auth", "session"] as const;
+
 export function useSession() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => {
-      setSession(s);
-      setLoading(false);
-    });
-    void supabase.auth.getSession().then(({ data: d }) => {
-      setSession(d.session);
-      setLoading(false);
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
-  return { session, loading };
+  const { data, isLoading } = useQuery<Session | null>({
+    queryKey: SESSION_QUERY_KEY,
+    queryFn: async () => {
+      const { data: sessionData, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      return sessionData.session;
+    },
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
+
+  return { session: data ?? null, loading: isLoading };
 }

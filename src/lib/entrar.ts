@@ -30,6 +30,10 @@ export function mensagemErroAcesso(erro: unknown): string {
     return "O serviço de acesso respondeu de forma inesperada. Atualize a prévia e tente novamente.";
   }
 
+  if (/email logins are disabled/i.test(mensagem)) {
+    return "O acesso por e-mail está indisponível no momento. Use Google ou Lovable.";
+  }
+
   if (/invalid login credentials/i.test(mensagem)) {
     return "E-mail ou senha incorretos. Confira os dados e tente novamente.";
   }

@@ -13,6 +13,6 @@
 # Acesso por e-mail e senha
 
 - [x] Confirmar e-mail/senha ativo e cadastro funcionando na prévia autenticada.
-- [ ] Exigir confirmação por e-mail neste rascunho — bloqueado: a configuração atual confirma automaticamente e a ferramenta de autenticação não está disponível nesta sessão.
+- [x] Exigir confirmação por e-mail para novas contas.
 - [x] Diagnosticar a resposta "Unauthorized": bloqueio da camada de prévia antes do serviço de contas.
 - [x] Mostrar erro em português para respostas que não sejam JSON e validar o fluxo.

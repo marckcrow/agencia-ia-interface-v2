@@ -21,6 +21,12 @@ describe("mensagens de acesso", () => {
       "E-mail ou senha incorretos. Confira os dados e tente novamente.",
     );
   });
+
+  it("oferece os outros métodos quando o acesso por e-mail está desativado", () => {
+    expect(mensagemErroAcesso({ status: 400, message: "Email logins are disabled" })).toBe(
+      "O acesso por e-mail está indisponível no momento. Use Google ou Lovable.",
+    );
+  });
 });
 
 describe("destino após o acesso", () => {
